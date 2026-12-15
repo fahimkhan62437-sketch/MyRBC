@@ -643,11 +643,18 @@ function computeAccuracyFormula(){
  return {salesVal, priorDebtVal, cashPrevVal, expVal, debtCurVal, cashCurVal, leftPart, rightPart, value: leftPart - rightPart};
 }
 
+function tableCellHtml(value){
+ const s=String(value??'');
+ // Internal action cells intentionally contain buttons/badges/line breaks.
+ // Plain values are escaped so user data cannot be interpreted as markup.
+ return /<\s*(?:button|div|span|strong|small|br|a)\b/i.test(s) ? s : esc(s);
+}
+
 function table(headers,rows){
  return '<div class="table-wrap"><table><thead><tr>'+
-  headers.map(x=>'<th>'+x+'</th>').join('')+
+  headers.map(x=>'<th>'+esc(x)+'</th>').join('')+
   '</tr></thead><tbody>'+
-  rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+
+  rows.map(r=>'<tr>'+r.map(x=>'<td>'+tableCellHtml(x)+'</td>').join('')+'</tr>').join('')+
   '</tbody></table></div>';
 }
 
